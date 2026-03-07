@@ -24,20 +24,25 @@ function App() {
       </header>
 
       <section className="hero" id="inicio">
-        <div className="hero-overlay" />
+        <div className="hero-sky"></div>
+        <div className="hero-horizon"></div>
+        <div className="hero-ground"></div>
 
         <div className="hero-content">
           <div className="hero-copy">
             <span className="tag">Marca argentina con alma patagónica</span>
             <h2>Remeras patrióticas con alma patagónica</h2>
             <p>
-              Una marca pensada para transmitir identidad, campo y tradición. La idea no es vender una sola
-              prenda: es construir una estética propia, rústica, patriótica y patagónica.
+              Una marca pensada para transmitir identidad, campo y tradición.
+              La idea no es vender una sola prenda: es construir una estética
+              propia, rústica, patriótica y patagónica.
             </p>
 
             <div className="hero-actions">
               <a className="btn btn-dark" href="#coleccion">Ver productos</a>
-              <a className="btn btn-light" href={instagram} target="_blank" rel="noreferrer">Instagram</a>
+              <a className="btn btn-light" href={instagram} target="_blank" rel="noreferrer">
+                Instagram
+              </a>
             </div>
           </div>
 
@@ -59,8 +64,12 @@ function App() {
           </div>
         </div>
 
-        <div className="coirones">
-          <span></span><span></span><span></span><span></span><span></span>
+        <div className="coirones coirones-back">
+          <span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+
+        <div className="coirones coirones-front">
+          <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
         </div>
       </section>
 
@@ -84,8 +93,8 @@ function App() {
           <p className="eyebrow eyebrow-dark">Colección inicial</p>
           <h3>Nuestra colección</h3>
           <p>
-            Esta base está pensada para arrancar con remeras y crecer después a otras categorías sin perder la
-            identidad de la marca.
+            Esta base está pensada para arrancar con remeras y crecer después a otras categorías
+            sin perder la identidad de la marca.
           </p>
         </div>
 
@@ -136,8 +145,9 @@ function App() {
           <p className="eyebrow eyebrow-dark">Universo Doña Aurelia</p>
           <h3>Más que una marca de remeras</h3>
           <p>
-            Doña Aurelia tiene que sentirse como una marca nacida del sur: tierra, oficio, cuero, lana, viento y
-            horizonte. La web ya queda preparada para sumar cuero, soguería, tejidos y accesorios sin rehacer todo.
+            Doña Aurelia tiene que sentirse como una marca nacida del sur: tierra, oficio, cuero,
+            lana, viento y horizonte. La web ya queda preparada para sumar cuero, soguería,
+            tejidos y accesorios sin rehacer todo.
           </p>
         </div>
 
@@ -156,8 +166,8 @@ function App() {
           <p className="eyebrow eyebrow-dark">Contacto</p>
           <h3>La marca ya está lista para empezar</h3>
           <p>
-            Después acá reemplazás WhatsApp, fotos reales, productos y textos finos. La estructura ya está pensada
-            para escalar con una identidad patagónica propia.
+            Después acá reemplazás WhatsApp, fotos reales, productos y textos finos.
+            La estructura ya está pensada para escalar con una identidad patagónica propia.
           </p>
         </div>
 
