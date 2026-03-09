@@ -591,3 +591,32 @@ body{
     display:none;
   }
 }
+.products{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:30px;
+padding:40px;
+}
+
+.card{
+background:white;
+border-radius:12px;
+padding:20px;
+box-shadow:0 10px 20px rgba(0,0,0,0.1);
+}
+
+.product-photo{
+width:100%;
+height:300px;
+object-fit:cover;
+border-radius:8px;
+}
+
+.card h3{
+margin-top:10px;
+font-size:22px;
+}
+
+.card p{
+color:#555;
+}
