@@ -1,3 +1,4 @@
+import { useState } from "react"
 import "./App.css"
 
 import logo from "./assets/logo/dona-aurelia-logo.png"
@@ -11,29 +12,96 @@ import ovejaTejido from "./assets/remeras/oveja-tejido.png"
 import zorro from "./assets/remeras/zorro.png"
 
 function App() {
+  const [menuOpen, setMenuOpen] = useState(false)
+  const [categoriaActiva, setCategoriaActiva] = useState("caballos")
+
   const whatsapp = "https://wa.me/5492966447715"
   const instagram = "https://instagram.com/donaaurelia2026"
+
+  const productos = {
+    caballos: [
+      {
+        id: 1,
+        imagen: caballoTruco,
+        titulo: "Caballos Truco",
+        texto: "Caballos jugando al truco en una pulpería criolla.",
+      },
+      {
+        id: 2,
+        imagen: caballoOrejano,
+        titulo: "El Orejano",
+        texto: "Inspirada en la idea de verse orejano y en la poesía criolla.",
+      },
+    ],
+    nandues: [
+      {
+        id: 3,
+        imagen: nandu,
+        titulo: "Juego de Herraduras",
+        texto: "Rufino y Don Basilio jugando en la meseta patagónica.",
+      },
+    ],
+    ovejas: [
+      {
+        id: 4,
+        imagen: ovejaPremiada,
+        titulo: "Carnero Campeón",
+        texto: "Carnero premiado rodeado de admiración y humor de campo.",
+      },
+      {
+        id: 5,
+        imagen: ovejaTejido,
+        titulo: "Lana Patagónica",
+        texto: "La oveja enseñando a tejer al cordero en plena meseta.",
+      },
+    ],
+    patagonia: [
+      {
+        id: 6,
+        imagen: zorro,
+        titulo: "Zorro Patagónico",
+        texto: "Humor criollo con paisaje de campo y personajes del sur.",
+      },
+    ],
+  }
+
+  const categorias = [
+    { key: "caballos", label: "Caballos" },
+    { key: "nandues", label: "Ñandúes" },
+    { key: "ovejas", label: "Ovejas" },
+    { key: "patagonia", label: "Patagonia" },
+  ]
+
+  const productosVisibles = productos[categoriaActiva]
+
+  const cerrarMenu = () => setMenuOpen(false)
 
   return (
     <div className="page">
       <header className="topbar">
-        <div className="brand-block brand-block-logo">
+        <div className="brand-block-logo">
           <img src={logo} alt="Doña Aurelia" className="site-logo" />
         </div>
 
-        <nav className="nav">
-          <a href="#inicio">Inicio</a>
-          <a href="#coleccion">Colección</a>
-          <a href="#caballos">Caballos</a>
-          <a href="#nandues">Ñandúes</a>
-          <a href="#ovejas">Ovejas</a>
-          <a href="#universo">Universo</a>
-          <a href="#contacto">Contacto</a>
+        <button
+          className="menu-toggle"
+          onClick={() => setMenuOpen(!menuOpen)}
+          aria-label="Abrir menú"
+        >
+          ☰
+        </button>
+
+        <nav className={`nav ${menuOpen ? "nav-open" : ""}`}>
+          <a href="#inicio" onClick={cerrarMenu}>Inicio</a>
+          <a href="#coleccion" onClick={cerrarMenu}>Colección</a>
+          <a href="#remeras" onClick={cerrarMenu}>Remeras</a>
+          <a href="#universo" onClick={cerrarMenu}>Universo</a>
+          <a href="#contacto" onClick={cerrarMenu}>Contacto</a>
         </nav>
       </header>
 
       <section
-        className="hero hero-image"
+        className="hero"
         id="inicio"
         style={{ backgroundImage: `url(${heroImage})` }}
       >
@@ -50,7 +118,7 @@ function App() {
             </p>
 
             <div className="hero-actions">
-              <a className="btn btn-dark" href="#coleccion">Ver colección</a>
+              <a className="btn btn-dark" href="#remeras">Ver remeras</a>
               <a
                 className="btn btn-light"
                 href={instagram}
@@ -103,110 +171,69 @@ function App() {
         </div>
 
         <div className="category-grid category-links">
-          <a href="#caballos">
+          <button onClick={() => setCategoriaActiva("caballos")}>
             <strong>Caballos</strong>
             <p>Modelos</p>
-          </a>
-          <a href="#nandues">
+          </button>
+
+          <button onClick={() => setCategoriaActiva("nandues")}>
             <strong>Ñandúes</strong>
             <p>Modelos de remeras</p>
-          </a>
-          <a href="#ovejas">
+          </button>
+
+          <button onClick={() => setCategoriaActiva("ovejas")}>
             <strong>Ovejas</strong>
             <p>Modelos de remeras</p>
-          </a>
+          </button>
+
+          <button onClick={() => setCategoriaActiva("patagonia")}>
+            <strong>Patagonia</strong>
+            <p>Modelos especiales</p>
+          </button>
         </div>
       </section>
 
-      <section className="section section-alt" id="caballos">
+      <section className="section section-alt" id="remeras">
         <div className="section-head">
-          <p className="eyebrow eyebrow-dark">Caballos</p>
-          <h3>Modelos de caballos</h3>
+          <p className="eyebrow eyebrow-dark">Remeras</p>
+          <h3>{categorias.find((c) => c.key === categoriaActiva)?.label}</h3>
         </div>
 
-        <div className="products">
-          <article className="card">
-            <img src={caballoTruco} alt="Caballos Truco" className="product-photo" />
-            <div className="card-body">
-              <span className="mini-tag">Caballos</span>
-              <h4>Caballos Truco</h4>
-              <p>Caballos jugando al truco en una pulpería criolla.</p>
-              <div className="card-row">
-                <strong>$25.000</strong>
-                <a href={whatsapp} target="_blank" rel="noreferrer">Comprar</a>
-              </div>
-            </div>
-          </article>
-
-          <article className="card">
-            <img src={caballoOrejano} alt="El Orejano" className="product-photo" />
-            <div className="card-body">
-              <span className="mini-tag">Caballos</span>
-              <h4>El Orejano</h4>
-              <p>Inspirada en la idea de verse orejano y en la poesía criolla.</p>
-              <div className="card-row">
-                <strong>$25.000</strong>
-                <a href={whatsapp} target="_blank" rel="noreferrer">Comprar</a>
-              </div>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <section className="section" id="nandues">
-        <div className="section-head">
-          <p className="eyebrow eyebrow-dark">Ñandúes</p>
-          <h3>Modelos de ñandúes</h3>
+        <div className="tabs-mobile">
+          {categorias.map((cat) => (
+            <button
+              key={cat.key}
+              className={categoriaActiva === cat.key ? "tab-active" : ""}
+              onClick={() => setCategoriaActiva(cat.key)}
+            >
+              {cat.label}
+            </button>
+          ))}
         </div>
 
-        <div className="products products-single">
-          <article className="card">
-            <img src={nandu} alt="Juego de Herraduras" className="product-photo" />
-            <div className="card-body">
-              <span className="mini-tag">Ñandúes</span>
-              <h4>Juego de Herraduras</h4>
-              <p>Rufino y Don Basilio jugando en la meseta patagónica.</p>
-              <div className="card-row">
-                <strong>$25.000</strong>
-                <a href={whatsapp} target="_blank" rel="noreferrer">Comprar</a>
+        <div className={`products ${productosVisibles.length === 1 ? "products-single" : ""}`}>
+          {productosVisibles.map((producto) => (
+            <article className="card" key={producto.id}>
+              <img
+                src={producto.imagen}
+                alt={producto.titulo}
+                className="product-photo"
+              />
+              <div className="card-body">
+                <span className="mini-tag">
+                  {categorias.find((c) => c.key === categoriaActiva)?.label}
+                </span>
+                <h4>{producto.titulo}</h4>
+                <p>{producto.texto}</p>
+                <div className="card-row">
+                  <strong>$25.000</strong>
+                  <a href={whatsapp} target="_blank" rel="noreferrer">
+                    Comprar
+                  </a>
+                </div>
               </div>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <section className="section section-alt" id="ovejas">
-        <div className="section-head">
-          <p className="eyebrow eyebrow-dark">Ovejas</p>
-          <h3>Modelos de ovejas</h3>
-        </div>
-
-        <div className="products">
-          <article className="card">
-            <img src={ovejaPremiada} alt="Carnero Campeón" className="product-photo" />
-            <div className="card-body">
-              <span className="mini-tag">Ovejas</span>
-              <h4>Carnero Campeón</h4>
-              <p>Carnero premiado rodeado de admiración y humor de campo.</p>
-              <div className="card-row">
-                <strong>$25.000</strong>
-                <a href={whatsapp} target="_blank" rel="noreferrer">Comprar</a>
-              </div>
-            </div>
-          </article>
-
-          <article className="card">
-            <img src={ovejaTejido} alt="Lana Patagónica" className="product-photo" />
-            <div className="card-body">
-              <span className="mini-tag">Ovejas</span>
-              <h4>Lana Patagónica</h4>
-              <p>La oveja enseñando a tejer al cordero en plena meseta.</p>
-              <div className="card-row">
-                <strong>$25.000</strong>
-                <a href={whatsapp} target="_blank" rel="noreferrer">Comprar</a>
-              </div>
-            </div>
-          </article>
+            </article>
+          ))}
         </div>
       </section>
 
