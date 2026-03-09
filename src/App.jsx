@@ -100,7 +100,7 @@ function App() {
 
         <div className="products">
           <article className="card">
-            <div className="img img-caballos"></div>
+            <img src="/src/remeras/caballos-truco.png" />
             <div className="card-body">
               <span className="mini-tag">Remeras</span>
               <h4>Remera Caballos</h4>
@@ -113,7 +113,7 @@ function App() {
           </article>
 
           <article className="card">
-            <div className="img img-nandues"></div>
+            <img src="/src/remeras/ñandu.png" />
             <div className="card-body">
               <span className="mini-tag">Remeras</span>
               <h4>Remera Ñandú</h4>
