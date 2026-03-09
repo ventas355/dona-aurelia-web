@@ -1,5 +1,8 @@
 import "./App.css"
 
+import logo from "./assets/logo/dona-aurelia-logo.png"
+import heroImage from "./assets/hero/hero-dona-aurelia.png"
+
 import caballoTruco from "./assets/remeras/caballos-truco.png"
 import caballoOrejano from "./assets/remeras/orejano.png"
 import nandu from "./assets/remeras/ñandu.png"
@@ -8,36 +11,36 @@ import ovejaTejido from "./assets/remeras/oveja-tejido.png"
 import zorro from "./assets/remeras/zorro.png"
 
 function App() {
-  const whatsapp = "https://wa.me/5491112345678"
+  const whatsapp = "https://wa.me/5492966447715"
   const instagram = "https://instagram.com/donaaurelia2026"
 
   return (
     <div className="page">
       <header className="topbar">
-        <div className="brand-block">
-          <div className="brand-seal">DA</div>
-          <div>
-            <p className="eyebrow">Patagonia · Campo · Tradición</p>
-            <h1 className="brand-title">Doña Aurelia</h1>
-          </div>
+        <div className="brand-block brand-block-logo">
+          <img src={logo} alt="Doña Aurelia" className="site-logo" />
         </div>
 
         <nav className="nav">
           <a href="#inicio">Inicio</a>
           <a href="#coleccion">Colección</a>
-          <a href="#catalogo">Remeras</a>
+          <a href="#caballos">Caballos</a>
+          <a href="#nandues">Ñandúes</a>
+          <a href="#ovejas">Ovejas</a>
           <a href="#universo">Universo</a>
           <a href="#contacto">Contacto</a>
         </nav>
       </header>
 
-      <section className="hero" id="inicio">
-        <div className="hero-sky"></div>
-        <div className="hero-horizon"></div>
-        <div className="hero-ground"></div>
+      <section
+        className="hero hero-image"
+        id="inicio"
+        style={{ backgroundImage: `url(${heroImage})` }}
+      >
+        <div className="hero-photo-overlay"></div>
 
         <div className="hero-content">
-          <div className="hero-copy">
+          <div className="hero-copy hero-copy-light">
             <span className="tag">Marca argentina con alma patagónica</span>
             <h2>Remeras patrióticas con alma patagónica</h2>
             <p>
@@ -47,7 +50,7 @@ function App() {
             </p>
 
             <div className="hero-actions">
-              <a className="btn btn-dark" href="#catalogo">Ver remeras</a>
+              <a className="btn btn-dark" href="#coleccion">Ver colección</a>
               <a
                 className="btn btn-light"
                 href={instagram}
@@ -60,10 +63,10 @@ function App() {
           </div>
 
           <div className="hero-panel">
-            <p className="panel-kicker">Universo Doña Aurelia</p>
-            <h3>Un estilo que puede crecer</h3>
+            <p className="panel-kicker">Un estilo que puede crecer</p>
+            <h3>Hoy remeras</h3>
             <p>
-              Hoy remeras. Mañana cuero, soguería, lana, tejidos, accesorios y objetos criollos.
+              Mañana cuero, soguería, lana, tejidos, accesorios y objetos criollos.
             </p>
 
             <div className="future-grid">
@@ -76,24 +79,16 @@ function App() {
             </div>
           </div>
         </div>
-
-        <div className="coirones coirones-back">
-          <span></span><span></span><span></span><span></span><span></span><span></span>
-        </div>
-
-        <div className="coirones coirones-front">
-          <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
-        </div>
       </section>
 
       <section className="landstrip">
         <div className="land-card">
           <strong>Identidad</strong>
-          <p>Patriótica, criolla y sureña</p>
+          <p>Patriótica y criolla</p>
         </div>
         <div className="land-card">
           <strong>Paisaje</strong>
-          <p>Meseta, horizonte y coirón</p>
+          <p>Meseta y horizonte</p>
         </div>
         <div className="land-card">
           <strong>Materiales</strong>
@@ -103,38 +98,30 @@ function App() {
 
       <section className="section" id="coleccion">
         <div className="section-head">
-          <p className="eyebrow eyebrow-dark">Colección inicial</p>
-          <h3>Nuestra colección</h3>
-          <p>
-            Esta base está pensada para arrancar con remeras y crecer después a otras categorías
-            sin perder la identidad de la marca.
-          </p>
+          <p className="eyebrow eyebrow-dark">Colección</p>
+          <h3>Colección de remeras</h3>
         </div>
 
-        <div className="category-grid">
-          <div>
+        <div className="category-grid category-links">
+          <a href="#caballos">
             <strong>Caballos</strong>
-            <p>poesía, campo y pulpería</p>
-          </div>
-          <div>
+            <p>Modelos</p>
+          </a>
+          <a href="#nandues">
             <strong>Ñandúes</strong>
-            <p>humor de meseta patagónica</p>
-          </div>
-          <div>
+            <p>Modelos de remeras</p>
+          </a>
+          <a href="#ovejas">
             <strong>Ovejas</strong>
-            <p>lana, ternura y tradición</p>
-          </div>
+            <p>Modelos de remeras</p>
+          </a>
         </div>
       </section>
 
-      <section className="section section-alt" id="catalogo">
+      <section className="section section-alt" id="caballos">
         <div className="section-head">
-          <p className="eyebrow eyebrow-dark">Catálogo de remeras</p>
-          <h3>Modelos disponibles</h3>
-          <p>
-            Acá ya aparecen tus diseños reales. Después se puede convertir esto en páginas por
-            categoría: Caballos, Ñandúes y Ovejas.
-          </p>
+          <p className="eyebrow eyebrow-dark">Caballos</p>
+          <h3>Modelos de caballos</h3>
         </div>
 
         <div className="products">
@@ -146,7 +133,7 @@ function App() {
               <p>Caballos jugando al truco en una pulpería criolla.</p>
               <div className="card-row">
                 <strong>$25.000</strong>
-                <a href={whatsapp} target="_blank" rel="noreferrer">Consultar</a>
+                <a href={whatsapp} target="_blank" rel="noreferrer">Comprar</a>
               </div>
             </div>
           </article>
@@ -159,24 +146,42 @@ function App() {
               <p>Inspirada en la idea de verse orejano y en la poesía criolla.</p>
               <div className="card-row">
                 <strong>$25.000</strong>
-                <a href={whatsapp} target="_blank" rel="noreferrer">Consultar</a>
+                <a href={whatsapp} target="_blank" rel="noreferrer">Comprar</a>
               </div>
             </div>
           </article>
+        </div>
+      </section>
 
+      <section className="section" id="nandues">
+        <div className="section-head">
+          <p className="eyebrow eyebrow-dark">Ñandúes</p>
+          <h3>Modelos de ñandúes</h3>
+        </div>
+
+        <div className="products products-single">
           <article className="card">
-            <img src={nandu} alt="Ñandú Herraduras" className="product-photo" />
+            <img src={nandu} alt="Juego de Herraduras" className="product-photo" />
             <div className="card-body">
               <span className="mini-tag">Ñandúes</span>
               <h4>Juego de Herraduras</h4>
               <p>Rufino y Don Basilio jugando en la meseta patagónica.</p>
               <div className="card-row">
                 <strong>$25.000</strong>
-                <a href={whatsapp} target="_blank" rel="noreferrer">Consultar</a>
+                <a href={whatsapp} target="_blank" rel="noreferrer">Comprar</a>
               </div>
             </div>
           </article>
+        </div>
+      </section>
 
+      <section className="section section-alt" id="ovejas">
+        <div className="section-head">
+          <p className="eyebrow eyebrow-dark">Ovejas</p>
+          <h3>Modelos de ovejas</h3>
+        </div>
+
+        <div className="products">
           <article className="card">
             <img src={ovejaPremiada} alt="Carnero Campeón" className="product-photo" />
             <div className="card-body">
@@ -185,7 +190,7 @@ function App() {
               <p>Carnero premiado rodeado de admiración y humor de campo.</p>
               <div className="card-row">
                 <strong>$25.000</strong>
-                <a href={whatsapp} target="_blank" rel="noreferrer">Consultar</a>
+                <a href={whatsapp} target="_blank" rel="noreferrer">Comprar</a>
               </div>
             </div>
           </article>
@@ -198,20 +203,7 @@ function App() {
               <p>La oveja enseñando a tejer al cordero en plena meseta.</p>
               <div className="card-row">
                 <strong>$25.000</strong>
-                <a href={whatsapp} target="_blank" rel="noreferrer">Consultar</a>
-              </div>
-            </div>
-          </article>
-
-          <article className="card">
-            <img src={zorro} alt="Zorro Patagónico" className="product-photo" />
-            <div className="card-body">
-              <span className="mini-tag">Patagonia</span>
-              <h4>Zorro Patagónico</h4>
-              <p>Humor criollo con paisaje de campo y personajes del sur.</p>
-              <div className="card-row">
-                <strong>$25.000</strong>
-                <a href={whatsapp} target="_blank" rel="noreferrer">Consultar</a>
+                <a href={whatsapp} target="_blank" rel="noreferrer">Comprar</a>
               </div>
             </div>
           </article>
@@ -220,12 +212,10 @@ function App() {
 
       <section className="section" id="universo">
         <div className="section-head">
-          <p className="eyebrow eyebrow-dark">Universo Doña Aurelia</p>
-          <h3>Más que una marca de remeras</h3>
+          <p className="eyebrow eyebrow-dark">Más que una marca de remeras</p>
+          <h3>Próximamente</h3>
           <p>
-            Doña Aurelia tiene que sentirse como una marca nacida del sur: tierra, oficio, cuero,
-            lana, viento y horizonte. La web ya queda preparada para sumar cuero, soguería,
-            tejidos y accesorios sin rehacer todo.
+            Cuero crudo, soguería, tejidos, lana, accesorios y niños.
           </p>
         </div>
 
@@ -242,17 +232,14 @@ function App() {
       <section className="contact-box" id="contacto">
         <div>
           <p className="eyebrow eyebrow-dark">Contacto</p>
-          <h3>La marca ya está lista para empezar</h3>
-          <p>
-            Después acá reemplazás WhatsApp, precios reales, talles y productos. La estructura ya
-            está pensada para crecer con una identidad patagónica propia.
-          </p>
+          <h3>Contacto</h3>
         </div>
 
         <div className="contact-data">
-          <p><strong>Email:</strong> contacto@donaaurelia.com</p>
+          <p><strong>Email:</strong> ventas@donaaurelia.com</p>
           <p><strong>Instagram:</strong> @donaaurelia2026</p>
           <p><strong>Compra:</strong> por WhatsApp y mensajes directos</p>
+          <p><strong>WhatsApp:</strong> +54 9 2966 44-7715</p>
         </div>
       </section>
     </div>
